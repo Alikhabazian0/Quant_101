@@ -1,0 +1,24 @@
+# this explains how the process works:
+
+step 1: train and save the model --> we write train.py for this step.
+run python train.py in your command in the specified path to save the model as a joblib file.
+
+
+step 2: build the api with fast api --> ensure to pip install "fastapi[all]"
+we write main.py for our api logic.
+
+
+step 3: run and test api --> in your terminal and in the same directory, run the following command: 
+python -m uvicorn main:app --reload
+or
+uvicorn main:app --reload
+
+you should see its output in your terminal. now you can open google and go to:
+http://127.0.0.1:8000/docs
+
+to see the results.
+click on the /predict endpoint, then "try it out" part. you will see the example JSON we defined in our Pydantic model. 
+
+now, for the last part, you can change the values for "MedInc", "HouseAge", etc, and click "Execute."
+
+also you can download the predicted price. enjoy!
